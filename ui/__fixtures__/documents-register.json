@@ -1,0 +1,94 @@
+{
+    "component": "Documents\/Register",
+    "url": "\/documents",
+    "version": "test",
+    "props": {
+        "summary": {
+            "total": 3,
+            "incoming": 2,
+            "outgoing": 1,
+            "this_month": 3,
+            "open": 2,
+            "unassigned": 2,
+            "overdue": 1,
+            "urgent": 1,
+            "trashed": 1
+        },
+        "documents": [
+            {
+                "document_id": "DOCCD01C67FEE7DC7",
+                "reference": "ENT-2026-0001",
+                "direction": "incoming",
+                "doc_type": "Courrier officiel",
+                "subject": "Demande de subvention 2026",
+                "party_name": "Ministère de l’Éducation",
+                "party_org": "Direction générale",
+                "assigned_name": "",
+                "received_on": "2026-11-02",
+                "due_date": "2026-11-10",
+                "priority": "urgente",
+                "confidential": 0,
+                "status": "recu",
+                "status_label": "Reçu",
+                "is_overdue": 1,
+                "file_count": 1,
+                "redacted": 0,
+                "href": "\/documents\/DOCCD01C67FEE7DC7"
+            },
+            {
+                "document_id": "DOC9204E8DEE22F8D",
+                "reference": "ENT-2026-0002",
+                "direction": "incoming",
+                "doc_type": "Facture",
+                "subject": "Facture fournisseur — papeterie",
+                "party_name": "Papeterie du Centre",
+                "party_org": "",
+                "assigned_name": "",
+                "received_on": "2026-11-12",
+                "due_date": "2026-12-01",
+                "priority": "importante",
+                "confidential": 0,
+                "status": "en_cours",
+                "status_label": "En cours",
+                "is_overdue": 0,
+                "file_count": 0,
+                "redacted": 0,
+                "href": "\/documents\/DOC9204E8DEE22F8D"
+            },
+            {
+                "document_id": "DOC590BC682ABDD03",
+                "reference": "SOR-2026-0001",
+                "direction": "outgoing",
+                "doc_type": "Circulaire",
+                "subject": "Circulaire de rentrée",
+                "party_name": "Tous les parents",
+                "party_org": "Établissement",
+                "assigned_name": "",
+                "received_on": "2026-11-03",
+                "due_date": null,
+                "priority": "normale",
+                "confidential": 0,
+                "status": "traite",
+                "status_label": "Traité",
+                "is_overdue": 0,
+                "file_count": 0,
+                "redacted": 0,
+                "href": "\/documents\/DOC590BC682ABDD03"
+            }
+        ],
+        "paging": {
+            "page": 1,
+            "perPage": 25,
+            "total": 3,
+            "pageCount": 1,
+            "hasPrevious": false,
+            "hasNext": false
+        },
+        "filters": {
+            "kind": "",
+            "view": "",
+            "q": ""
+        },
+        "refusal": null
+    }
+}

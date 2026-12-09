@@ -7,16 +7,151 @@
     "requires": [
         "database.management",
         "storage.local",
-        "audit.trail",
         "school.directory"
     ],
     "exposes": [
         "Plugins\\SchoolDocuments\\API\\Contracts\\SchoolDocumentsContract"
     ],
-    "routes": [],
     "emits": [],
     "listens": [],
     "files": [],
     "documentation": "School, student, teacher and staff documents with numbering counters and an access log.",
-    "config": []
+    "config": [],
+    "groups": [
+        {
+            "//": "The JSON API. Unchanged paths and names. The module-wide routePrefix moved here so the Pageflow page group below can sit at /documents without compiling to /api/documents/documents.",
+            "prefix": "/api/documents",
+            "filters": [
+                "auth"
+            ],
+            "routes": [
+                {
+                    "method": "GET",
+                    "path": "",
+                    "handler": "Plugins\\SchoolDocuments\\Infrastructure\\Http\\Controllers\\DocumentController@index",
+                    "name": "documents.index"
+                },
+                {
+                    "method": "POST",
+                    "path": "",
+                    "handler": "Plugins\\SchoolDocuments\\Infrastructure\\Http\\Controllers\\DocumentController@store",
+                    "name": "documents.store"
+                },
+                {
+                    "method": "GET",
+                    "path": "/data-quality",
+                    "handler": "Plugins\\SchoolDocuments\\Infrastructure\\Http\\Controllers\\DataQualityController@report",
+                    "name": "documents.data_quality"
+                },
+                {
+                    "method": "GET",
+                    "path": "/files/{fileId:segment}",
+                    "handler": "Plugins\\SchoolDocuments\\Infrastructure\\Http\\Controllers\\FileController@show",
+                    "name": "documents.files.show"
+                },
+                {
+                    "method": "GET",
+                    "path": "/persons/{ownerKind:enum(student|teacher|staff)}/{ownerId:segment}/files",
+                    "handler": "Plugins\\SchoolDocuments\\Infrastructure\\Http\\Controllers\\PersonDocumentController@index",
+                    "name": "documents.persons.files.index"
+                },
+                {
+                    "method": "POST",
+                    "path": "/persons/{ownerKind:enum(student|teacher|staff)}/{ownerId:segment}/files",
+                    "handler": "Plugins\\SchoolDocuments\\Infrastructure\\Http\\Controllers\\PersonDocumentController@store",
+                    "name": "documents.persons.files.store"
+                },
+                {
+                    "method": "GET",
+                    "path": "/person-files/{fileId:segment}",
+                    "handler": "Plugins\\SchoolDocuments\\Infrastructure\\Http\\Controllers\\PersonDocumentController@show",
+                    "name": "documents.persons.files.show"
+                },
+                {
+                    "method": "DELETE",
+                    "path": "/person-files/{fileId:segment}",
+                    "handler": "Plugins\\SchoolDocuments\\Infrastructure\\Http\\Controllers\\PersonDocumentController@destroy",
+                    "name": "documents.persons.files.destroy"
+                },
+                {
+                    "method": "GET",
+                    "path": "/{id:segment}",
+                    "handler": "Plugins\\SchoolDocuments\\Infrastructure\\Http\\Controllers\\DocumentController@show",
+                    "name": "documents.show"
+                },
+                {
+                    "method": "PUT",
+                    "path": "/{id:segment}",
+                    "handler": "Plugins\\SchoolDocuments\\Infrastructure\\Http\\Controllers\\DocumentController@update",
+                    "name": "documents.update"
+                },
+                {
+                    "method": "DELETE",
+                    "path": "/{id:segment}",
+                    "handler": "Plugins\\SchoolDocuments\\Infrastructure\\Http\\Controllers\\DocumentController@purge",
+                    "name": "documents.purge"
+                },
+                {
+                    "method": "POST",
+                    "path": "/{id:segment}/status",
+                    "handler": "Plugins\\SchoolDocuments\\Infrastructure\\Http\\Controllers\\DocumentController@status",
+                    "name": "documents.status"
+                },
+                {
+                    "method": "POST",
+                    "path": "/{id:segment}/assign",
+                    "handler": "Plugins\\SchoolDocuments\\Infrastructure\\Http\\Controllers\\DocumentController@assign",
+                    "name": "documents.assign"
+                },
+                {
+                    "method": "POST",
+                    "path": "/{id:segment}/notes",
+                    "handler": "Plugins\\SchoolDocuments\\Infrastructure\\Http\\Controllers\\DocumentController@note",
+                    "name": "documents.notes"
+                },
+                {
+                    "method": "POST",
+                    "path": "/{id:segment}/trash",
+                    "handler": "Plugins\\SchoolDocuments\\Infrastructure\\Http\\Controllers\\DocumentController@trash",
+                    "name": "documents.trash"
+                },
+                {
+                    "method": "POST",
+                    "path": "/{id:segment}/restore",
+                    "handler": "Plugins\\SchoolDocuments\\Infrastructure\\Http\\Controllers\\DocumentController@restore",
+                    "name": "documents.restore"
+                },
+                {
+                    "method": "POST",
+                    "path": "/{id:segment}/files",
+                    "handler": "Plugins\\SchoolDocuments\\Infrastructure\\Http\\Controllers\\DocumentController@attach",
+                    "name": "documents.files.attach"
+                }
+            ]
+        },
+        {
+            "//": "The Pageflow pages (admin surface). `requires` sits on this group only, so the JSON API does not pull Pageflow into its dependency graph.",
+            "prefix": "/documents",
+            "filters": [
+                "auth"
+            ],
+            "requires": [
+                "http.pageflow"
+            ],
+            "routes": [
+                {
+                    "method": "GET",
+                    "path": "",
+                    "handler": "Plugins\\SchoolDocuments\\Infrastructure\\Http\\Controllers\\DocumentFlowController@register",
+                    "name": "documents.page.register"
+                },
+                {
+                    "method": "GET",
+                    "path": "/{id:segment}",
+                    "handler": "Plugins\\SchoolDocuments\\Infrastructure\\Http\\Controllers\\DocumentFlowController@show",
+                    "name": "documents.page.show"
+                }
+            ]
+        }
+    ]
 }

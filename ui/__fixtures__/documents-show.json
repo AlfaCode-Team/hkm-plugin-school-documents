@@ -1,0 +1,81 @@
+{
+    "component": "Documents\/Show",
+    "url": "\/documents\/DOCCD01C67FEE7DC7",
+    "version": "test",
+    "props": {
+        "document": {
+            "document_id": "DOCCD01C67FEE7DC7",
+            "reference": "ENT-2026-0001",
+            "direction": "incoming",
+            "doc_type": "Courrier officiel",
+            "channel": "physique",
+            "subject": "Demande de subvention 2026",
+            "description": "Pièces justificatives demandées.",
+            "party_name": "Ministère de l’Éducation",
+            "party_org": "Direction générale",
+            "party_contact": "contact@example.org",
+            "department": "",
+            "assigned_to": "",
+            "assigned_name": "",
+            "doc_date": null,
+            "received_on": "2026-11-02",
+            "due_date": "2026-11-10",
+            "closed_at": null,
+            "priority": "urgente",
+            "confidential": 0,
+            "status": "recu",
+            "status_label": "Reçu",
+            "requires_reply": 0,
+            "tags": "",
+            "note": null,
+            "recorded_by_name": "Directeur",
+            "record_state": "live",
+            "trashed_at": null,
+            "trash_reason": null,
+            "created_at": "2026-11-15 10:00:00",
+            "updated_at": "2026-11-15 10:00:00",
+            "is_overdue": 1,
+            "file_count": 1,
+            "redacted": 0
+        },
+        "redacted": false,
+        "files": [
+            {
+                "file_id": "FILE00E9B3020F51F",
+                "original_name": "demande-subvention.pdf",
+                "mime": "application\/pdf",
+                "size_bytes": 25,
+                "created_at": "2026-11-15 10:00:00",
+                "href": "\/api\/documents\/files\/FILE00E9B3020F51F"
+            }
+        ],
+        "log": [
+            {
+                "action": "created",
+                "detail": "Document enregistré sous la référence ENT-2026-0001",
+                "from_value": "",
+                "to_value": "ENT-2026-0001",
+                "actor_name": "Directeur",
+                "created_at": "2026-11-15 10:00:00"
+            },
+            {
+                "action": "file",
+                "detail": "1 pièce(s) jointe(s) ajoutée(s)",
+                "from_value": "",
+                "to_value": "1",
+                "actor_name": "Directeur",
+                "created_at": "2026-11-15 10:00:00"
+            },
+            {
+                "action": "note",
+                "detail": "Relancer le secrétariat lundi.",
+                "from_value": "",
+                "to_value": "",
+                "actor_name": "Directeur",
+                "created_at": "2026-11-15 10:00:00"
+            }
+        ],
+        "refusal": null,
+        "register_href": "\/documents"
+    }
+}
